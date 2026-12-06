@@ -1,0 +1,95 @@
+{
+  "id": "capturekit",
+  "name": "CaptureKit",
+  "description": "Fetch web pages as clean Markdown through CaptureKit (rendered in a real browser, cookie banners removed) and take page screenshots.",
+  "categories": [
+    "web"
+  ],
+  "activation": {
+    "onStartup": false
+  },
+  "reload": {
+    "turnHandover": true
+  },
+  "setup": {
+    "providers": [
+      {
+        "id": "capturekit",
+        "envVars": [
+          "CAPTUREKIT_API_KEY"
+        ]
+      }
+    ]
+  },
+  "contracts": {
+    "webFetchProviders": [
+      "capturekit"
+    ],
+    "tools": [
+      "capturekit_screenshot"
+    ]
+  },
+  "uiHints": {
+    "webFetch.apiKey": {
+      "label": "CaptureKit API Key",
+      "help": "API key from app.capturekit.dev (fallback: CAPTUREKIT_API_KEY env var). The free plan includes 100 credits.",
+      "sensitive": true
+    },
+    "webFetch.mainContentOnly": {
+      "label": "Main content only",
+      "help": "Keep the article or documentation body and drop navigation, sidebars and footers (default: on)."
+    },
+    "webFetch.removeCookieBanners": {
+      "label": "Remove cookie banners",
+      "help": "Hide cookie banners before the page is read or captured (default: on)."
+    },
+    "webFetch.timeoutSeconds": {
+      "label": "Timeout (seconds)",
+      "help": "How long to wait for CaptureKit before giving up (default: 60)."
+    }
+  },
+  "configGroups": [
+    {
+      "id": "web-fetch",
+      "title": "Web fetch",
+      "order": 10,
+      "properties": [
+        "webFetch"
+      ]
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "webFetch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "apiKey": {
+            "type": [
+              "string",
+              "object"
+            ]
+          },
+          "mainContentOnly": {
+            "type": "boolean"
+          },
+          "removeCookieBanners": {
+            "type": "boolean"
+          },
+          "timeoutSeconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 300
+          }
+        }
+      }
+    }
+  },
+  "recommendedPrompts": [
+    "Fetch https://example.com and summarize the page in five bullet points.",
+    "Read the pricing page of a JavaScript-heavy site and list its plans and prices.",
+    "Take a full-page screenshot of https://example.com as it looks on an iPhone 14 Pro."
+  ]
+}

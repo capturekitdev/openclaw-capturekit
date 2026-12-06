@@ -1,0 +1,106 @@
+{
+  "name": "@capturekit/openclaw-capturekit",
+  "version": "1.0.0",
+  "description": "CaptureKit for OpenClaw: a web_fetch provider that renders pages in a real browser and returns clean Markdown, plus a screenshot tool.",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "capturekit",
+    "web-fetch",
+    "screenshot",
+    "markdown",
+    "web-scraping"
+  ],
+  "homepage": "https://github.com/capturekitdev/openclaw-capturekit#readme",
+  "bugs": {
+    "url": "https://github.com/capturekitdev/openclaw-capturekit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/capturekitdev/openclaw-capturekit.git"
+  },
+  "license": "MIT",
+  "author": "CaptureKit <josselin@capturekit.dev> (https://www.capturekit.dev)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.16.0 <25 || >=26.1.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run build",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "typebox": "1.4.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.3"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "openclaw": "2026.12.3",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "install": {
+      "clawhubSpec": "clawhub:@capturekit/openclaw-capturekit",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.12.3"
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.3",
+      "minGatewayVersion": "2026.12.3"
+    },
+    "build": {
+      "openclawVersion": "2026.12.3",
+      "pluginSdkVersion": "2026.12.3"
+    },
+    "release": {
+      "publishToClawHub": true
+    }
+  },
+  "pluginInspector": {
+    "version": 1,
+    "plugin": {
+      "id": "capturekit",
+      "priority": "high",
+      "seams": [
+        "plugin-runtime"
+      ],
+      "sourceRoot": ".",
+      "expect": {
+        "registrations": [
+          "registerWebFetchProvider",
+          "registerTool"
+        ]
+      }
+    }
+  }
+}
