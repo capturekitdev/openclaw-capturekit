@@ -105,7 +105,6 @@ export function createCaptureKitWebFetchProvider() {
         placeholder: "your CaptureKit API key",
         signupUrl: SIGNUP_URL,
         docsUrl: DOCS_URL,
-        autoDetectOrder: 60,
         credentialPath: CREDENTIAL_PATH,
         inactiveSecretPaths: [CREDENTIAL_PATH],
         getCredentialValue: (fetchConfig) => {
